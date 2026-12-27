@@ -1,8 +1,8 @@
 // 코드: 네트워크 우선(수정본이 바로 반영됨), 끊기면 저장본. 그림과 영상: 저장본 우선.
 // 그림이나 영상을 교체하면 아래 이름의 숫자를 올린다.
-const CACHE='miji404-v22-3'
+const CACHE='miji404-v23-opening-1'
 const CODE=['index.html','show.html','show.js','brass.js','moon.html','moon.js','guide.css','zoo.html','zoo.js','bakery.html','bakery.js','app.js','sound.js','kit.js','app.css','manifest.webmanifest','icon-192.png','icon-512.png']
-const ART=['laboratory.png','stage.png','reveal.png','dome.png','day.png','parcel.png','homming.png','bakery.png','gift_theatre.png','gift_moon.png','gift_zoo.png','gift_bake.png','trace_cups.png','trace_pen.png','trace_photo.png']
+const ART=['village.webp','door.webp','laboratory.png','stage.png','reveal.png','dome.png','day.png','parcel.png','homming.png','bakery.png','gift_theatre.png','gift_moon.png','gift_zoo.png','gift_bake.png','trace_cups.png','trace_pen.png','trace_photo.png']
 const base=self.registration.scope
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CODE)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

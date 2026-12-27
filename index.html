@@ -58,7 +58,87 @@ dialog button{min-height:44px}
 @media(max-height:480px) and (min-aspect-ratio:1/1){.mail i{top:2%;font-size:1.2em}.mail{padding-bottom:.2em}}
 </style>
 <meta name=theme-color content="#031b24"><link rel=stylesheet href=app.css><script src=app.js></script><script src=sound.js></script><script src=kit.js></script>
-<main><div id=alive aria-hidden=true></div><div id=finds></div><header>✧　미지로404번길 · 과학연구소　✧</header><section id=desk><button id=badge><small>✦ 신입 과학자 ✦</small><strong id=who>사원증 받기</strong></button></section><div id=shelf><button id=log hidden>사건일지</button><button id=bits hidden></button><button id=snd>소리</button></div><button id=final hidden><i aria-hidden=true>✦</i><span></span></button><footer id=msg aria-live=polite></footer></main>
+<style>#opening{position:fixed;inset:0;z-index:6000;background:#051b32;color:#fff6d1;isolation:isolate;overflow:hidden;text-align:center;font-family:"Noto Serif CJK KR","Batang",serif;--g:#fadb87;--s:clamp(14px,min(2.2vw,3.2dvh),25px)}
+#opening[hidden],#opening [hidden]{display:none!important}
+#opening *{box-sizing:border-box}
+#opening button,#reenter{cursor:pointer;border:0;background:none;color:inherit;padding:0;font:inherit}
+#opening button:focus-visible,#reenter:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#opening .sky,#opening .porch,#opening .night,#embers{position:absolute;inset:0;pointer-events:none;z-index:-3}
+#opening .sky{background:url(village.webp) center 58%/cover;transition:transform 2s}
+#opening .night{z-index:-2;background:linear-gradient(#03102490,transparent 50%,#05163410 64%,#031123ba),radial-gradient(ellipse at 50% 115%,transparent 45%,#050d2a55);transition:.6s}
+#opening:not(.home) .night{background-color:#041227bd;backdrop-filter:blur(4px)}
+#opening .porch{background:url(door.webp) center/cover;opacity:0;z-index:-1}
+#opening .bar{position:absolute;top:max(12px,3dvh);left:2.4vw;right:2.4vw;display:flex;justify-content:space-between;align-items:center;z-index:5;pointer-events:none}
+#opening .bar button,#opening .minor{pointer-events:auto;font:600 clamp(13px,1.2vw,18px) system-ui;background:#031932dc;border:1px solid #eaca81b5;border-radius:99px;padding:.58em 1em}
+#opening .panel{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4dvh;animation:appear .65s both}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}}
+#opening .mast{position:absolute;top:12%;width:100%;filter:drop-shadow(0 5px 9px #0009)}
+#opening .crest{display:flex;align-items:center;justify-content:center;color:#ffe5a0;gap:16px;font-size:clamp(18px,4dvh,40px)}
+#opening .crest:before,#opening .crest:after{content:"";width:min(16vw,230px);height:2px;background:linear-gradient(90deg,transparent,#ffd37e)}
+#opening .crest:after{transform:rotate(180deg)}
+#opening h1{font-weight:900;font-size:min(12vw,15dvh);letter-spacing:-.06em;line-height:1.25;white-space:nowrap;margin:0 0 .11em;background:linear-gradient(#fff9da 19%,#ffde86 47%,#f9b740 70%,#fff6b4 88%);color:transparent;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 .04em #8c481b) drop-shadow(0 .045em #341b16)}
+#opening h1 span{font-family:Georgia,serif;letter-spacing:-.035em;font-size:1.11em;margin:0 .035em}
+#opening .subline{font-size:min(4.5vw,4.3dvh);font-weight:700;letter-spacing:.14em;text-shadow:0 2px 5px #25102c,0 0 12px #1b0e20}
+#opening .actions{position:absolute;bottom:7%;display:grid;justify-items:center;gap:1.4dvh}
+#opening .major{background:linear-gradient(#19706a,#074345 50%,#032835);border:4px double var(--g);border-radius:4em;padding:.55em 2.15em;color:#fff2be;box-shadow:0 5px 0 #301f17,0 7px 24px #0009,inset 0 0 12px #208987;font-weight:bold;font-size:clamp(18px,min(3.5vw,4dvh),34px);white-space:nowrap}
+#opening .major:hover{transform:translateY(-3px);filter:brightness(1.22)}
+#opening .story{width:100%;height:100%;font-size:clamp(20px,min(4vw,5dvh),45px);font-weight:bold;line-height:1.8;white-space:pre-line;text-shadow:0 3px 10px #000}
+#opening .story small{display:block;font:500 15px system-ui;color:var(--g);margin-top:6vh}
+#opening .story:hover{filter:none}
+#opening .env{width:min(76vw,76dvh,620px);filter:drop-shadow(0 18px 22px #0009);animation:arrive .92s cubic-bezier(.22,.8,.29,1) both}
+#opening .env svg{display:block;width:100%;overflow:visible}
+#opening .env #flap{transform-origin:50% 8%;transition:.52s}
+#opening .env #seal{transform-origin:50% 55%;transition:.32s}
+#opening .env:hover #seal{filter:brightness(1.22)}
+#opening .opened #seal{transform:scale(1.4);opacity:0}
+#opening .opened #flap{transform:perspective(550px) rotateX(171deg)}
+@keyframes arrive{from{transform:translate(67vw,-32vh) rotate(23deg)}75%{transform:translate(-1vw,0) rotate(-3deg)}}
+#opening .hint{font-size:var(--s);color:#ffe1a4;font-weight:bold}
+#opening .paper{color:#3c271d;padding:clamp(21px,4dvh,54px) clamp(18px,4vw,68px);width:min(92%,44em);max-height:78dvh;overflow:auto;background:radial-gradient(ellipse at 45% 30%,#fffcef,#fae9bf 75%,#deb46e);outline:1px solid #b78137;outline-offset:-11px;border:4px double #996124;box-shadow:0 12px 60px #0008;font-size:clamp(15px,min(2vw,2.48dvh),24px);line-height:1.63;word-break:keep-all}
+#opening .paper h2{margin:0 0 .45em;color:#174548;font-size:1.65em;letter-spacing:.05em}
+#opening .paper p{margin:.58em 0}
+#opening .paper b{color:#903b24}
+#opening .paper .major{font-size:1em;margin-top:.77em}
+#opening .paper .doubt{font-weight:bold;color:#5d4430;display:block;margin:1.1em auto 0;text-decoration:underline;text-underline-offset:.26em}
+#opening .paper .doubt:hover{color:#923e1a}
+#opening .signature{font-size:.9em;font-style:italic;color:#604526}
+#opening .paper p{animation:appear .46s both;animation-delay:calc(var(--n,0)*.23s)}
+#embers{z-index:-1;overflow:hidden}
+#embers b{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;background:#fff9af;box-shadow:0 0 8px 2px #ffc14a;border-radius:50%;animation:floatup var(--t) var(--d) linear infinite}
+#embers b.lamp{height:auto;aspect-ratio:.8;border-radius:18% 18% 45% 45%;background:linear-gradient(#f78c3f,#ffea89 77%,#fff);box-shadow:0 0 13px #ff8a24;opacity:.9}
+@keyframes floatup{0%{transform:translate(0,8vh);opacity:0}25%,63%{opacity:.9}100%{transform:translate(4vw,-33vh);opacity:0}}
+#opening.depart .porch{animation:approach 2.65s both}
+#opening.depart .sky{transform:scale(1.75)}
+#opening.depart .night{backdrop-filter:none;background:transparent}
+@keyframes approach{0%,15%{opacity:0}35%{opacity:1}100%{opacity:1;transform:scale(1.55);filter:brightness(1.35)}}
+#opening.depart:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff0,#fff8cb,#fff0);animation:doorlight .82s 1.84s both}
+@keyframes doorlight{from{transform:scaleX(0)}to{transform:scaleX(3)}}
+#opening.depart .hint{position:absolute;bottom:10%;background:#021826d9;padding:.6em 1.4em;border:1px solid #edce92;border-radius:50px}
+#opening.fade{transition:opacity .45s;opacity:0;pointer-events:none}
+#reenter{font:inherit}
+@media(max-aspect-ratio:4/5){#opening .mast{top:19%}#opening .actions{bottom:10%}#opening .paper{max-height:77dvh}#opening .paper h2{font-size:1.38em}#opening .story{font-size:4.8vw}#opening .subline{letter-spacing:.07em}}
+@media(max-height:510px){#opening .paper{max-height:80dvh;width:74%;margin-top:9dvh;font-size:14px;line-height:1.38;padding:16px 20px}#opening .paper p{margin:.22em}#opening .paper h2{font-size:1.28em}#opening .paper .doubt{margin:.65em auto 0}#opening .mast{top:9%}}
+@media(prefers-reduced-motion:reduce){#opening *,#opening:after{animation:none!important;transition:none!important}}
+#opening .env:focus-visible,#opening .story:focus-visible{outline:0}
+#opening .env:focus-visible #seal{filter:brightness(1.18)}
+#opening .story:focus-visible small{text-decoration:underline}
+#opening .signature:after{content:"";display:inline-block;width:6px;height:6px;border-radius:60% 50% 90% 45%;background:#153341;margin:0 0 2px 7px;box-shadow:5px 4px 0 -2px #153341,-2px -3px 0 -2px #153341}
+#opening .porch.right{clip-path:inset(0 0 0 50%)}
+#opening .porch.left{clip-path:inset(0 50% 0 0)}
+#opening.depart .porch{animation:approach 2.65s both,slideaway .9s 1.84s ease-in both}
+#opening.depart{background:#ffefb9}
+#opening.depart .sky{animation:hideTown .1s 1.7s both}
+@keyframes slideaway{from{translate:0}to{translate:var(--slide) 0}}
+@keyframes hideTown{to{opacity:0}}
+#opening .panel{outline:none}
+@media(max-height:510px) and (min-aspect-ratio:14/10){
+#opening .paper{width:min(94%,660px);max-height:83dvh;margin-top:12dvh;line-height:1.27;font-size:clamp(13px,3.65dvh,16px)}
+#opening .paper .major,#opening .paper .doubt{display:inline-block;margin:.35em .6em 0;padding:.55em .95em}
+#opening .paper .doubt{margin-left:0}
+#opening .bar{top:6px}
+}
+@media(prefers-reduced-motion:reduce){#opening.depart .porch,#opening.depart .sky{animation:none}}
+</style><main><div id=alive aria-hidden=true></div><div id=finds></div><header>✧　미지로404번길 · 과학연구소　✧</header><section id=desk><button id=badge><small>✦ 신입 과학자 ✦</small><strong id=who>사원증 받기</strong></button></section><div id=shelf><button id=log hidden>사건일지</button><button id=bits hidden></button><button id=snd>소리</button></div><button id=final hidden><i aria-hidden=true>✦</i><span></span></button><footer id=msg aria-live=polite></footer></main>
 <dialog id=paper aria-labelledby=title><small id=tag></small><h2 id=title></h2><p id=story></p><p id=hint></p><form id=sign><input id=nick aria-label="과학자 별명" maxlength=8 placeholder="별명 입력 (8자 이내)" autocomplete=off required><button id=issue>사원증 발급</button></form><button hidden id=go></button> <button hidden id=film>엔딩 다시 보기</button><br><button id=back>책상으로 돌아가기</button><br><button id=wipe class=sub hidden></button></dialog>
 <dialog id=journal aria-labelledby=jt><small>미지로404번길 과학연구소</small><h2 id=jt>신입 과학자의 사건일지</h2><p id=jhead></p><div id=jlist></div><p id=stamp hidden>네 사건 해결　<span id=jdate></span></p><div id=jbar><button id=print>인쇄하기</button> <button id=picture>이미지로 저장</button> <button id=jclose>책상으로 돌아가기</button></div></dialog>
 <section id=sheet></section>
@@ -254,4 +334,74 @@ $('alive').innerHTML=[[50.2,30.6,17,'#ffd46b',3.4],[37.5,43.4,8,'#ffcf7a',2.7],[
 $('snd').onclick=Miji.soundBox
 Miji.place('lab')
 addEventListener('pageshow',()=>{document.documentElement.classList.remove('leaving');update()})
-update()</script></html>
+update()</script><script>;(()=>{
+const intro=document.createElement('div'),lab=document.querySelector('main'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+intro.id='opening';intro.hidden=true;intro.setAttribute('role','region');intro.setAttribute('aria-label','미지로404번길 프롤로그')
+intro.innerHTML='<div class="sky"></div><div class="night"></div><div id="embers" aria-hidden="true"></div><div class="porch left" style="--slide:-52%"></div><div class="porch right" style="--slide:52%"></div><div class="bar"><button id="audioOp">♫ 소리 설정</button><button id="skipOp">건너뛰기 ›</button></div><div id="scene" class="panel"></div>'
+document.body.append(intro)
+const el=id=>document.getElementById(id),skip=el('skipOp'),saved=()=>!!(Miji.get('name')||Miji.count()),panel=el('scene')
+el('embers').innerHTML=Array.from({length:64},(_,i)=>'<b class="'+(i<9?'lamp':'')+'" style="--x:'+((i*37+7)%100)+'%;--y:'+(i<9?40+i*3:Math.random()*100)+'%;--w:'+(i<9?6+i:1+i%3)+'px;--d:-'+(i*2.81%15)+'s;--t:'+(i<9?16+i:5+i%8)+'s"></b>').join('')
+el('audioOp').onclick=Miji.soundBox
+let jobs=[],busy=false
+const later=(fn,ms)=>jobs.push(setTimeout(fn,ms))
+function clear(){jobs.forEach(clearTimeout);jobs=[]}
+function scene(name,content){
+ clear();intro.className=name;panel.innerHTML=content;panel.style.animation='none';void panel.offsetWidth;panel.style.animation=''
+ panel.tabIndex=-1;panel.focus({preventScroll:true})
+}
+function title(){
+ busy=false;intro.hidden=false;lab.inert=true;skip.hidden=false;skip.textContent='건너뛰기 ›'
+ scene('home','<div class="mast"><div class="crest">✦</div><h1>미지로<span>404</span>번길</h1><div class="subline">신입 과학자의 사건일지</div></div><div class="actions"><button id="beginOp" class="major">'+(saved()?'이어서 출근하기':'첫 출근하기')+'　›</button>'+(saved()?'<button class="minor" id="againOp">처음 이야기 다시 보기</button>':'')+'</div>')
+ const resume=saved();el('beginOp').onclick=resume?finish:()=>story(0)
+ if(resume)el('againOp').onclick=()=>story(0)
+}
+function story(n){
+ let message=['어제까지만 해도\n이곳에는 길이 없었다.','그런데 오늘 아침, 지도에도 없는 주소에서\n편지 한 통이 도착했다.'][n]
+ scene('tale','<button class="story" id="taleText"><span></span><small>누르면 문장 전체 보기</small></button>')
+ const btn=el('taleText'),out=btn.firstChild;btn.setAttribute('aria-label',message+' 다음으로')
+ let i=0
+ function type(){if(i>=message.length)return;out.textContent=message.slice(0,++i);if(i%4===1&&!reduce)Miji.sfx('tap');if(i<message.length)later(type,64);else btn.lastChild.textContent='다음  ›'}
+ function complete(){i=message.length;out.textContent=message;btn.lastChild.textContent='다음  ›'}
+ btn.onclick=()=>{if(i<message.length)return complete();if(n===0)story(1);else envelope()}
+ if(reduce)complete();else type()
+}
+function envelope(){
+ Miji.sfx('paper')
+ scene('mailing',`<button class="env" id="letterOp" aria-label="황동 봉인 열기"><svg viewBox="0 0 560 354" aria-hidden="true">
+ <defs><linearGradient id="tealOp" x2=".5" y2="1"><stop stop-color="#187471"/><stop offset="1" stop-color="#032932"/></linearGradient><radialGradient id="brassOp" cx=".3" cy=".25" r=".8"><stop stop-color="#fff3a5"/><stop offset=".55" stop-color="#e69b31"/><stop offset="1" stop-color="#79410e"/></radialGradient></defs>
+ <g stroke="#edbc67" stroke-width="3" fill="url(#tealOp)"><rect x="6" y="26" width="548" height="310" rx="12"/><path d="M9 331L280 126L551 331Z"/><path id="flap" d="M7 28H553L296 210Q280 223 264 210Z"/><rect x="17" y="37" width="526" height="287" rx="7" fill="none" stroke-width="1"/></g>
+ <g id="seal"><circle cx="280" cy="194" r="65" fill="url(#brassOp)" stroke="#ffdf94" stroke-width="3"/><circle cx="280" cy="194" r="55" fill="#784317" stroke="#ffdb77" stroke-width="3"/><g fill="none" stroke="#ffe08f" stroke-width="3">${[0,60,120].map(a=>'<ellipse cx="280" cy="194" rx="43" ry="17" transform="rotate('+a+' 280 194)"/>').join('')}</g><circle cx="280" cy="194" r="8" fill="url(#brassOp)"/></g>
+ <g fill="#ffda87" font-size="25"><text x="28" y="67">✦</text><text x="510" y="67">✦</text><text x="28" y="312">✦</text><text x="510" y="312">✦</text></g></svg></button><div class="hint">잉크가 아직 마르지 않았다.　✦　봉인 열기</div>`)
+ const mail=el('letterOp');mail.onclick=()=>{mail.disabled=true;mail.classList.add('opened');Miji.sfx('stamp');later(()=>letter(false),reduce?0:610)}
+}
+function letter(reply){
+ Miji.sfx('paper')
+ scene('reading','<div class="paper" tabindex="0">'+(reply?
+ '<h2>연구소장의 답장</h2><p>아, 그랬나요?</p><p>어쩐지 지원서가 없더군요.</p><p><b>아무튼 잘 부탁드립니다.</b></p><p class="signature">미지로404번길 과학연구소장 드림</p>':
+ '<h2>신입 과학자 채용 통지서</h2><p>축하합니다. 귀하를 미지로404번길<br>과학연구소의 신입 과학자로 임명합니다.</p><p>이 마을에는 이상한 일들이 자주 일어납니다.<br>단서를 관찰하고 직접 실험해<br>무슨 일이 있었는지 밝혀 주세요.</p><p><b>첫 출근은 오늘입니다.</b><br>추신. 이미 사건이 네 건이나 밀려 있습니다.</p><p class="signature">미지로404번길 과학연구소장 드림</p>')+
+ '<button id="acceptOp" class="major">'+(reply?'어쩌다 보니 출근하기':'출근하겠습니다')+'　›</button>'+(reply?'':'<button id="protestOp" class="doubt">잠깐만요. 지원한 적이 없는데요?</button>')+'</div>')
+ panel.querySelectorAll('p').forEach((p,i)=>p.style.setProperty('--n',i));panel.firstChild.scrollTop=0
+ if(!reply)el('protestOp').onclick=()=>letter(true)
+ el('acceptOp').onclick=departOp
+}
+function departOp(){
+ if(reduce)return finish()
+ Miji.sfx('leave');scene('depart','<div class="hint">미지로404번길　·　과학연구소</div>')
+ later(()=>Miji.sfx('gift'),1800);later(finish,2510)
+}
+function finish(){
+ if(busy||intro.hidden)return
+ busy=true;clear();intro.classList.add("fade")
+ try{sessionStorage.setItem('miji404.opened','1')}catch{}
+ later(()=>{intro.hidden=true;panel.replaceChildren();lab.inert=false;busy=false;el('badge').focus({preventScroll:true})},reduce?0:420)
+}
+skip.onclick=finish
+intro.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();finish()}})
+const header=lab.querySelector('header'),label=header.textContent
+header.innerHTML='<button id="reenter" title="인트로 다시 보기" aria-label="인트로 다시 보기">'+label+' ↻</button>'
+el('reenter').onclick=title
+let returned=false
+try{returned=!!sessionStorage.getItem('miji404.opened')||['show','moon','zoo','bakery'].some(p=>document.referrer===new URL(p+'.html',location.href).href)}catch{}
+if(!returned)title()
+})()
+</script></html>
