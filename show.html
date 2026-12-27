@@ -1,0 +1,83 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>유령이 출연하는 극장 · 미지로404번길</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#13414b,#061522 70%);color:#fff2d3;font:16px system-ui;min-height:100svh;display:grid;place-items:center}main{width:min(100%,930px);padding:12px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:7px}a,small{color:#e3be80;font-size:13px;text-decoration:none}h1{font: bold clamp(22px,4vw,34px) serif;margin:10px 0}p{margin:6px 0 12px;line-height:1.55;word-break:keep-all}main>svg{width:100%;display:block;background:linear-gradient(#00102426,#00132155),url(stage.png) center/100% 100%;border:1px solid #b28b54;border-radius:14px;touch-action:none;user-select:none}button{font:bold 16px system-ui;min-height:46px;cursor:pointer;color:inherit;background:#173744;border:1px solid #587178;border-radius:12px;padding:8px 14px;touch-action:manipulation}button:active{transform:scale(.96)}button[aria-pressed=true]{background:#155853;border-color:#76ffe8}#fire,.gold{background:linear-gradient(#ffe9aa,#dfac61);color:#311d0b;border-color:#fdd896}nav{margin:10px 0}nav button{flex:1;padding:6px}#report{color:#9feee7;font-size:14px;min-height:43px}footer button{font-size:14px;padding:7px 11px}#fire{flex:1}dialog{width:min(92%,420px);color:inherit;background:#0d2936;border:1px solid #d9b777;border-radius:20px;padding:24px}dialog::backdrop{background:#010b14bb}dialog button{width:100%;margin-top:9px}#result{color:#acebdd}#help{font-size:14px;background:none;border:none;padding:4px}#msg{min-height:3em}
+@media(min-aspect-ratio: 14/10) and (max-height:620px){main{display:grid;width:100%;grid-template-columns:1fr 35%;column-gap:12px;padding:6px}main>svg{grid-area:1/1/4/2;align-self:center;max-height:95dvh}header{display:none}h1{font-size:19px}p,#report{font-size:13px;margin:4px 0}button,footer button{font-size:13px;padding:4px;min-height:40px}nav,footer{gap:4px}}
+
+#dial{width:100%;max-width:380px;display:block;user-select:none;touch-action:none;cursor:pointer;margin:auto;filter:drop-shadow(0 5px 6px #0006)}
+#dial:focus-visible{outline:2px solid #ffc767;border-radius:18px}
+section:last-of-type{padding:0 12px 12px;background:linear-gradient(#103338,#061820);border:1px solid #876836;border-radius:18px}
+#controls button{min-height:35px;font-size:14px}
+#controls button[data-turn]{background:transparent;border:0;color:#efcc87;flex:.65}
+#report{border-block:1px solid #bf96514d;padding:5px 0;color:#bbded9}
+footer{margin-top:8px}footer button{min-height:40px}
+#report{line-height:1.6;min-height:95px}#report b{font-size:19px;color:#ffdb92}
+@media(min-width:1000px){main{width:min(100%,1390px);display:grid;grid-template-columns:1fr 360px;column-gap:24px;padding:20px}header{display:flex;grid-column:1/-1}main>svg{grid-area:3/1;align-self:center;max-height:none}section:first-of-type{grid-column:1/-1}section:last-of-type{grid-area:3/2;align-self:center}#msg{min-height:0}h1{font-size:28px}nav button{font-size:15px;padding:4px}footer button{padding:6px}}
+
+[hidden]{display:none!important}
+#scene{width:min(1120px,96vw,calc((100svh - 212px) * 1.777));min-width:min(94vw,560px);margin:10px auto}
+#scene header{display:flex;padding:8px 1px 14px;letter-spacing:.08em}
+#scene header strong{font: bold clamp(16px,2vw,23px) serif;color:#ffdf99}
+#frame{position:relative;overflow:hidden;isolation:isolate;border:1px solid #bb8a48;box-shadow:0 0 0 4px #071523,0 0 0 5px #805c32,0 12px 46px #0007;border-radius:10px;aspect-ratio:1672/941;background:#020817}
+#frame img,#frame i{position:absolute;inset:0;width:100%;height:100%}
+#base{filter:brightness(.31) saturate(.74);mask-image:linear-gradient(90deg,black 0%,#0000 24%,#0000 76%,black),linear-gradient(black,transparent 17%,transparent 83%,black)}
+#mist{filter:grayscale(1) sepia(.35) hue-rotate(136deg) brightness(1.6) blur(5px);mask-image:radial-gradient(ellipse 13% 35% at 67.7% 50%,black 15%,transparent 94%);opacity:.75;animation:breathe 4s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:.56}}
+#beam{background:linear-gradient(175deg,#a9e5ff44,#b6efff11);clip-path:polygon(49% 0,52% 0,90% 79%,63% 79%);filter:blur(4px)}
+#face{mask-image:radial-gradient(ellipse 21% 57% at 35% 49%,black 56%,transparent 97%);opacity:0}
+#full{opacity:0}
+#frame.lit #mist{animation:none;opacity:0;transition:opacity .45s}
+.lit #beam{clip-path:polygon(49% 0,52% 0,49% 85%,20% 85%);transition:clip-path 1.15s ease,opacity .6s 1.8s;opacity:0}
+.lit #face{opacity:1;transition:opacity .7s .68s}
+.lit #full{opacity:1;transition:opacity 1.4s}
+#script{display:flex;align-items:center;gap:16px;padding:20px 4px 8px;min-height:122px}
+#lines{flex:1}#speaker{color:#ffd48d;font-weight:bold;font-size:15px}#speech{font:clamp(17px,1.6vw,21px)/1.55 serif;margin-bottom:0}
+#actions{display:flex;gap:8px;flex-wrap:wrap}#actions button{font-size:15px}
+#scene a{letter-spacing:0}
+@media(max-width:750px){#script{display:block}#actions{margin-top:16px}#scene header small{display:none}#scene{width:94vw}#speech{min-height:80px}}
+#bench{width:min(1050px,94vw);padding:12px 0}#bench header{padding-bottom:8px}#bench h1{font-size:clamp(20px,3vw,30px)}
+#benchgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+#benchart{width:100%;display:block;background:radial-gradient(ellipse at bottom,#164653,#071824);border:1px solid #b28b54;border-radius:14px;touch-action:none;user-select:none}
+.benchset{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.benchset button{min-width:52px;font-size:20px}
+#shoot{width:100%}#benchmsg{min-height:3em}#bench table{width:100%;border-collapse:collapse;text-align:center;font-size:15px}#bench td,#bench th{padding:6px;border-bottom:1px solid #bf96514d}
+#benchrule{margin-top:14px;padding:14px 18px;background:#0b2434;border:1px solid #876836;border-radius:14px}
+@media(max-width:750px){#benchgrid{grid-template-columns:1fr;gap:12px}}
+/* 빛줄기 속 먼지, 불안정한 조명, 무대 앞 불빛 */
+#dust{opacity:.5;background:radial-gradient(circle,#e8fbff .6px,transparent 1.5px) 0 0/71px 93px,radial-gradient(circle,#fff3c9 .8px,transparent 1.8px) 24px 40px/117px 141px,radial-gradient(circle,#ffffffaa .5px,transparent 1.3px) 51px 17px/43px 61px;clip-path:polygon(49% 0,52% 0,90% 79%,63% 79%);animation:dust 16s linear infinite;pointer-events:none}
+@keyframes dust{to{background-position:71px 186px,-93px 322px,94px 78px}}
+.one #dust,.two #dust{opacity:.45}.lit #dust{clip-path:none;opacity:.3;transition:opacity 1.5s}
+#frame:not(.one):not(.lit) #beam{animation:unsteady 8s linear infinite}
+@keyframes unsteady{0%,46%,50%,78%,100%{opacity:1}48%{opacity:.45}80%,84%{opacity:.7}}
+#foot{background:radial-gradient(ellipse 9% 7% at 20% 100%,#ffcf7a,transparent),radial-gradient(ellipse 9% 7% at 40% 100%,#ffcf7a,transparent),radial-gradient(ellipse 9% 7% at 60% 100%,#ffcf7a,transparent),radial-gradient(ellipse 9% 7% at 80% 100%,#ffcf7a,transparent);opacity:.12;transition:opacity 1.4s;pointer-events:none}
+.one #foot{opacity:.35}.two #foot{opacity:.6}.lit #foot{opacity:.9}
+/* lighting */
+#clue{opacity:0;mask-image:radial-gradient(ellipse 21% 12% at 75% 77%,black 47%,transparent 96%)}
+.one #face,.two #clue{opacity:1;transition:opacity 1s}
+.one #beam{opacity:.45;transition:opacity .9s}
+#frame.encore:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 35% 0%,#ffde8a70,transparent 52%),radial-gradient(ellipse at 76% 0%,#ffa87355,transparent 58%);mix-blend-mode:screen;pointer-events:none}
+.encore #full{animation:gold 2.2s ease-in-out infinite alternate}
+@keyframes gold{to{filter:saturate(1.32) brightness(1.13)}}
+#frame.encore:before{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(circle,#fff2b3 1px,transparent 3px) 0 0/93px 125px,radial-gradient(circle,#ffe4a3 1px,transparent 2px) 30px 0/141px 98px;animation:snow 7s linear infinite;mask-image:linear-gradient(#000,transparent)}
+@keyframes snow{to{background-position:93px 250px,-111px 196px}}
+@media(prefers-reduced-motion:reduce){#frame *{transition:none!important;animation:none!important}}
+</style><meta name=theme-color content="#031b24"><link rel=stylesheet href=app.css><script src=app.js></script><script src=sound.js></script><script src=kit.js></script><link rel=preload href=stage.png as=image>
+<body class=show>
+<main hidden><header><a id=return href="#scene">‹ 무대</a><small>미지로404번길　✦　공연장</small><button id=help>조작법</button></header>
+<section><h1 id=title></h1><p id=msg aria-live=polite></p></section>
+<svg viewBox="0 0 800 460" aria-label="공연장 조명과 회전 거울, 조명 목표"></svg>
+<section><nav id=controls></nav><div id=report></div><svg id=dial viewBox="0 0 400 231" role="slider" tabindex="0" aria-label="거울 기울기, 수평에서 반시계 방향" aria-valuemin="0" aria-valuemax="170"></svg><footer><button id=normal aria-pressed=true>보조선</button><button id=reset>처음 각도</button><button id=fire></button></footer></section></main>
+<article id="bench" hidden>
+<header><a href="index.html">‹ 연구소</a><small>미지로404번길　✦　반사 시험대</small></header>
+<h1>조명을 고치기 전에, 빛의 규칙을 찾아라</h1>
+<p>왼쪽 <b>조명</b>과 오른쪽 <b>예상 표적</b>을 끌어 봐. 빛이 반사되어 도착할 곳에 표적을 두고 빛을 쏘면 돼. 각도는 가운데 점선(<b>법선</b>)에서부터 재.</p>
+<div id="benchgrid"><svg id="benchart" viewBox="0 0 600 350" role="img" aria-label="거울 시험대"></svg>
+<div><div class="benchset"><button data-b="lamp" data-d="-10" aria-label="조명 각도 줄이기">−</button><b id="lampnum"></b><button data-b="lamp" data-d="10" aria-label="조명 각도 늘리기">＋</button></div>
+<div class="benchset"><button data-b="aim" data-d="-10" aria-label="예상 각도 줄이기">−</button><b id="aimnum"></b><button data-b="aim" data-d="10" aria-label="예상 각도 늘리기">＋</button></div>
+<button id="shoot" class="gold">빛 쏘기</button><p id="benchmsg" role="status"></p>
+<table><thead><tr><th>입사각</th><th>내 예상</th><th>실제 반사각</th></tr></thead><tbody id="benchlog"></tbody></table></div></div>
+<div id="benchrule" class="krules" hidden></div></article>
+<article id="scene">
+<header><a href="index.html">‹ 연구소</a><strong>유령이 출연하는 극장</strong><small>미지로404번길　✦　사건 01</small></header>
+<div id="frame"><img src="reveal.png" id="base" alt="어두운 극장 무대"><img id="mist" src="reveal.png" alt=""><i id="beam"></i><img id="face" src="reveal.png" alt=""><img id="clue" src="reveal.png" alt=""><img id="full" src="reveal.png" alt=""><i id="dust"></i><i id="foot"></i></div>
+<div id="script"><div id="lines" aria-live="polite"><div id="speaker"></div><p id="speech"></p></div><div id="actions"></div></div>
+</article><dialog><small>공연장　/　무대 감독의 수첩</small><h2></h2><p id=question></p><div id=answers></div><p id=result></p><button id=close>무대로 돌아가기</button></dialog>
+<script src=brass.js></script><script src=show.js?v=23></script></html>

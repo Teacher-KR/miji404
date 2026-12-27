@@ -1,0 +1,98 @@
+/* 원본 스타일 뒤에 덧붙이는 보완 규칙. 세로 화면과 PC 화면의 디자인은 원본 그대로 둔다. */
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* 결말 화면의 버튼이 두 줄이 되어도 겹치지 않게 */
+#copy a,#copy button,#end a,#end>button{display:inline-block;margin:4px 0}
+
+/* 휴대폰 가로 화면: 공연장 조명 설계도 */
+@media(min-aspect-ratio:14/10) and (max-height:620px) and (max-width:999px){
+ body.show main:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(270px,38%);grid-template-rows:auto auto 1fr;gap:4px 12px;padding:4px 10px}
+ body.show main>header{display:flex;grid-area:1/1/2/3}
+ body.show main>header button{min-height:32px}
+ body.show main>header a{padding:6px 10px 6px 0}
+ body.show main>svg{grid-area:2/1;align-self:start;max-height:calc(100svh - 122px)}
+ body.show main>section:first-of-type{grid-area:3/1}
+ body.show main>section:last-of-type{grid-area:2/2/4/3;align-self:start;padding:0 10px 8px}
+ body.show h1{margin:0;font-size:16px}
+ body.show #msg{min-height:0;margin:2px 0}
+ body.show nav{margin:5px 0}
+ body.show #report{min-height:0;line-height:1.4;font-size:12px;padding:3px 0;margin:3px 0}
+ body.show #report b{font-size:15px}
+ body.show #dial{max-height:calc(100svh - 235px);min-height:110px}
+ body.show footer{margin-top:4px}
+ /* 무대 장면: 그림과 대사를 나란히 */
+ body.show #scene:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,30%);gap:0 16px;width:min(96vw,calc((100svh - 60px)*2.6));margin:4px auto}
+ body.show #scene header{grid-column:1/-1;padding:4px 1px 8px}
+ body.show #frame{align-self:center}
+ body.show #script{display:block;align-self:center;padding:0;min-height:0}
+ body.show #speech{font-size:16px;min-height:0}
+ body.show #actions{margin-top:12px}
+}
+
+/* 휴대폰 가로 화면: 천문대 방 전체가 한눈에 보이게 */
+@media(min-aspect-ratio:14/10) and (max-height:500px) and (max-width:999px){
+ body.moon main{padding:4px 0}
+ body.moon header{margin-bottom:6px}
+ body.moon #layout{grid-template-columns:min(66vw,calc((100svh - 64px)*1.777)) minmax(0,1fr);gap:12px}
+ body.moon #mission{grid-row:auto}
+ body.moon #mission h3{display:block;margin:2px 0 6px}
+ body.moon #mission ul{display:block}
+ body.moon .dial{max-width:230px;width:100%}
+}
+
+/* 세로가 낮은 노트북 화면: 무대 전체가 스크롤 없이 보이게 */
+@media(min-width:1000px) and (max-height:760px){body.show main{width:min(100%,max(960px,calc((100svh - 185px)*1.74 + 424px)))}body.show main:not([hidden]){padding:10px 20px}}
+
+/* 엔딩 영상: 화면 전체 */
+dialog.ending{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000;box-shadow:none;overflow:hidden;animation:none;color:#fff5cf}
+dialog.ending::backdrop{background:#000;backdrop-filter:none}
+dialog.ending video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+dialog.ending p{position:absolute;inset:45% 0 auto;margin:0;text-align:center;font:16px system-ui,sans-serif}
+dialog.ending div{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;gap:8px}
+dialog.ending button{width:auto;min-height:44px;margin:0;padding:8px 16px;font:600 15px system-ui,sans-serif;color:#fff5cf;background:#08172bcc;border:1px solid #e3b974;border-radius:22px;box-shadow:none}
+dialog.ending .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:19px;padding:14px 28px}
+dialog.ending [hidden]{display:none}
+/* 네 사건이 함께 쓰는 탐구 도구 (kit.js) */
+.ktools{display:inline-flex;gap:6px;flex-shrink:0}
+.ktools button{width:auto;font-size:13px;min-height:38px;padding:6px 10px;white-space:nowrap}
+dialog.kit{width:min(620px,94vw);max-width:none;max-height:92dvh;padding:0;overflow:auto;text-align:left;color:#fff3d6;background:linear-gradient(145deg,#173c4c,#0a1c30);border:1px solid #d9ae6a;border-radius:16px;box-shadow:0 12px 60px #000a;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;animation:none}
+dialog.kit::backdrop{background:#030b16c4;backdrop-filter:none}
+dialog.kit .kbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 20px;background:#123142;border-bottom:1px solid #d9ae6a55}
+dialog.kit h2{margin:0;font:bold 20px/1.35 Georgia,Batang,serif;color:#ffe3ae}
+dialog.kit .kbody{display:grid;gap:12px;padding:16px 20px 20px}
+dialog.kit p{margin:0;line-height:1.6}
+dialog.kit small{color:#f0c98a;font-size:14px;letter-spacing:0;font-weight:600}
+dialog.kit button{width:auto;min-height:44px;margin:0;padding:9px 14px;font:600 16px/1.45 system-ui,sans-serif;color:#fff3d6;background:#0d2b3b;border:1px solid #7f8f8c;border-radius:10px;box-shadow:none;translate:none}
+dialog.kit button:disabled{opacity:.5;cursor:default}
+dialog.kit button.kx{min-width:44px;padding:0;font-size:24px;border:0;background:none}
+dialog.kit button.kgold,.krules .kgold{width:100%;color:#311d0b;background:linear-gradient(#ffe9aa,#dfac61);border:1px solid #fdd896}
+.kcards{display:grid;gap:8px}
+dialog.kit .kcards button{text-align:left}
+dialog.kit .kcards button[aria-pressed=true]{color:#311d0b;background:#ffe7b3;border-color:#fff}
+.ksay{padding:12px 14px;border-left:4px solid #e0ae62;background:#0b2434;border-radius:6px}
+.kq{font-weight:700}
+.kpaper,.kscrap{padding:14px 16px;color:#3f2a1b;background:linear-gradient(115deg,#fff1cd,#ecd09b);border-radius:6px}
+.kpaper b{color:#83391c}.kpaper ul{margin:2px 0 8px;padding-left:20px}
+.kscrap{font:bold 21px/1.5 Georgia,Batang,serif;text-align:center;rotate:-1.5deg;clip-path:polygon(0 8%,9% 0,24% 6%,41% 1%,60% 7%,79% 0,100% 6%,97% 38%,100% 70%,95% 100%,72% 94%,49% 100%,27% 93%,6% 100%,2% 62%);padding:26px 22px}
+.khints{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.khints li{padding:11px 14px;background:#0b2434;border-radius:8px}.khints b{display:block;color:#ffd98d}
+.krule{font-size:17px;line-height:2.3!important}
+.krule select{font:600 16px system-ui,sans-serif;min-height:42px;max-width:100%;padding:4px 8px;margin:0 3px;color:#311d0b;background:#fff1cd;border:2px solid #d9ae6a;border-radius:8px}
+.ktell{color:#ffd98d;min-height:1.6em}
+[hidden]{display:none!important}
+header>a{white-space:nowrap}
+@media(max-width:750px){main>header small,#scene header small,#bench header small{display:none}}
+.ksound{display:grid;gap:10px}.ksound button{width:100%;margin:0;min-height:52px}
+/* 현장 도착과 출발 */
+html.arriving::after,html.leaving::after{content:attr(data-where);position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;white-space:pre-line;background:#02070e;color:#ffe3ae;font:bold clamp(21px,3.6vw,36px)/1.7 Georgia,Batang,serif;pointer-events:none;animation:arrive 2.7s both}
+html.leaving::after{animation:leave .55s ease-in both}
+@keyframes arrive{0%{color:#ffe3ae00}18%,55%{color:#ffe3ae;opacity:1}100%{opacity:0}}
+@keyframes leave{from{opacity:0}}
+/* 살아 있는 현장: 불빛, 별, 김. 누르는 데 방해되지 않는다. */
+.glow{position:absolute;translate:-50% -50%;aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--c,#ffe9a3) 0,transparent 68%);mix-blend-mode:screen;opacity:.6;animation:glow404 var(--t,4s) ease-in-out infinite alternate}
+@keyframes glow404{0%{opacity:.3}45%{opacity:.8}60%{opacity:.62}100%{opacity:1}}
+.steam{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.steam i{position:absolute;bottom:-8%;width:16%;height:62%;border-radius:50%;background:radial-gradient(closest-side,#fff8e855,transparent);filter:blur(7px);opacity:0;animation:steam 6s ease-in infinite}
+.steam i:nth-child(1){left:12%}.steam i:nth-child(2){left:36%;animation-delay:-2.1s;animation-duration:7.4s}.steam i:nth-child(3){left:57%;animation-delay:-4s}.steam i:nth-child(4){left:76%;animation-delay:-5.2s;animation-duration:8s}
+@keyframes steam{20%{opacity:.75}100%{opacity:0;transform:translate(14%,-95%) scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.steam{display:none}.glow{animation:none}}

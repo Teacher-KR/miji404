@@ -1,0 +1,257 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>미지로404번길 · 과학연구소</title><meta name=description content="미스터리한 의뢰 네 건을 과학으로 해결하는 중학생용 탐구 게임"><meta property=og:title content="미지로404번길 · 신입 과학자의 사건일지"><meta property=og:description content="미스터리한 의뢰 네 건을 과학으로 해결해 봐!">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#031b24;color:#fff5cf;display:grid;place-items:center;min-height:100dvh;font-family:system-ui,sans-serif}main{position:relative;width:min(100vw,177.77dvh);aspect-ratio:16/9;background:url(laboratory.png) center/cover;container-type:inline-size;overflow:hidden}button,input{cursor:pointer;font:inherit;color:inherit}button{transition:.25s}button:hover,button:focus-visible{filter:brightness(1.1);translate:0 -5px}button:active{scale:.94}header,footer{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(#174354,#092133);padding:.48em 1.35em;border:3px double #ffdb84;box-shadow:0 4px 12px #301b15a8;border-radius:2em;font-size:clamp(12px,1.5cqw,24px);font-weight:bold}header{top:2%}footer{bottom:1.6%;font-size:clamp(11px,1.33cqw,21px)}
+section{position:absolute;inset:68% 14% 16%;display:flex;align-items:center;gap:1.65cqw;justify-content:center}section button{height:96%;width:18%;box-shadow:0 5px 7px #001c24aa;border-radius:.48em;position:relative;font-weight:bold;font-size:1.38cqw;rotate:var(--r,-3deg)}#badge,dialog button{background:linear-gradient(145deg,#1a5660,#051e33);border:4px double #edc77c;color:#ffdf93}#badge{height:110%;width:21%;rotate:-5deg;overflow:hidden}#badge small{display:block;margin-bottom:.3em;font-size:.76em}#badge strong{color:white;font-size:1.22em}#badge:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 33%,#fff6,transparent 62%);animation:shine 5s infinite}@keyframes shine{0%{translate:-100%}50%,100%{translate:110%}}
+.mail{background:linear-gradient(145deg,#fae5b9,#dfb780);color:#3e2821;border:1px solid #c6975e;display:flex;align-items:end;justify-content:center;padding-bottom:.38em}.mail:before{content:'';position:absolute;inset:0;background:linear-gradient(#fff2cf,#edc788);clip-path:polygon(0 0,100% 0,100% 7%,50% 58%,0 7%)}i{position:absolute;top:13%;font:normal 1.58em Georgia;color:#ffdf86;background:radial-gradient(at 35% 20%,#ffffff40,transparent 60%),var(--c);width:1.72em;height:1.72em;display:grid;place-items:center;border-radius:50%;border:3px double #ffd79c99;box-shadow:0 2px 3px #5d2c1ac9;transition:.4s}.read i{background:#246955;rotate:12deg;scale:.82}
+dialog{width:min(430px,92vw);text-align:center;border:6px double #ab782e;background:radial-gradient(#fffae8,#f3ddb1);color:#352115;border-radius:14px;padding:22px;box-shadow:0 10px 70px #0009;word-break:keep-all}dialog[open]{animation:rise .32s ease-out}dialog::backdrop{background:#03192299;backdrop-filter:blur(3px)}@keyframes rise{from{transform:translateY(65px) rotate(-6deg);opacity:0}}h2{font-family:serif;margin:.5em 0}p{line-height:1.65;margin:.7em 0}dialog small{font-weight:bold;color:#75451e}dialog button,input{padding:9px 18px;border-radius:8px;margin:5px 0;font-weight:bold}input{width:95%;background:#fffae5;border:1px solid #c39458;text-align:center;cursor:text}#hint{color:#025255;font-weight:bold;font-size:.92em}form[hidden]{display:none}
+@media(max-aspect-ratio:1/1){main{width:100vw;height:100dvh;aspect-ratio:auto;background-position:center top;background-size:auto 89%;background-repeat:no-repeat;background-color:#063941}section{inset:55% 5% 10%;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}section button,#badge{width:100%;height:100%;font-size:min(4.1vw,2dvh);rotate:0deg}#badge{grid-column:1/-1;width:68%;justify-self:center;height:90%}i{top:5%}footer{font-size:3.35vw;bottom:2.5%}header{font-size:4vw}}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
+/* 해결 표시와 마지막 편지 */
+.solved i{background:#246955;rotate:12deg;scale:.82}
+.solved:after{content:'해결';position:absolute;right:-.3em;top:-.5em;z-index:1;background:#246955;color:#fff5cf;border:2px solid #ffdb84;border-radius:1em;padding:.05em .6em;font-size:.8em;rotate:6deg}
+#final{position:absolute;left:50%;top:33%;width:23%;aspect-ratio:1.55;translate:-50% 0;border:1px solid #c6975e;border-radius:.5em;background:linear-gradient(145deg,#fff0c4,#e8bd7c);color:#3e2821;font-weight:bold;font-size:1.5cqw;display:flex;align-items:end;justify-content:center;padding-bottom:.6em;box-shadow:0 0 0 3px #ffdb8466,0 0 50px #ffd56bcc,0 12px 20px #0008;animation:float 2.4s ease-in-out infinite alternate}
+#final:before{content:'';position:absolute;inset:0;background:linear-gradient(#fff7dc,#f1cc8d);clip-path:polygon(0 0,100% 0,100% 5%,50% 60%,0 5%);border-radius:inherit}
+#final i{--c:#a04914;top:33%;font-size:1.7em}
+#final:hover,#final:focus-visible{translate:-50% -4px}
+#final.opened{top:4%;left:auto;right:3%;width:13%;translate:0 0;font-size:1.15cqw;animation:none;box-shadow:0 0 0 2px #ffdb8466,0 5px 12px #0008}
+#final.opened i{font-size:1.15em;top:24%}
+@keyframes float{to{transform:translateY(-10px)}}
+dialog button.sub{background:none;border:0;color:#75451e;text-decoration:underline;padding:8px 10px;font-size:.92em}
+dialog button{min-height:44px}
+#journal{width:min(620px,94vw);max-height:94dvh}
+#journal h2{margin-bottom:.2em}
+#journal ul{list-style:none;margin:14px 0;padding:0;text-align:left}
+#journal li{border-top:1px dashed #b78758;padding:9px 2px;line-height:1.5}
+#journal li b{color:#83391c;margin-right:.5em}
+#journal li span{display:block}
+#stamp{display:inline-block;border:3px double #a42230;color:#a42230;border-radius:8px;padding:3px 14px;rotate:-4deg;font-weight:bold}
+[hidden]{display:none!important}
+#shelf{position:absolute;inset:auto;top:2.2%;left:2%;display:flex;gap:.6em;align-items:start;height:auto}
+#shelf button{height:auto;width:auto;rotate:0deg;font-size:clamp(12px,1.3cqw,20px);min-height:40px;padding:.4em 1em;color:#ffdf93;background:linear-gradient(145deg,#1a5660,#051e33);border:3px double #edc77c}
+#shelf #bits{color:#3e2821;background:linear-gradient(145deg,#fff0c4,#e8bd7c);border:1px solid #c6975e;rotate:-2deg}
+#journal article{border-top:1px dashed #b78758;padding:12px 2px;text-align:left}#journal h3{margin:0 0 6px;font-family:serif;color:#83391c}
+#journal dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;line-height:1.55;font-size:15px}#journal dt{font-weight:bold;color:#75451e;white-space:nowrap}#journal dd{margin:0}#journal dd p{margin:0}
+#journal textarea{width:100%;min-height:52px;margin-top:8px;padding:8px 10px;font:inherit;font-size:15px;color:inherit;background:#fffae5;border:1px solid #c39458;border-radius:8px;resize:vertical}
+#jhead{text-align:left}#sheet{display:none}
+.kslots{display:grid;gap:8px}.kslots button{font-family:Georgia,Batang,serif!important;color:#3f2a1b!important;background:linear-gradient(115deg,#fff1cd,#ecd09b)!important;text-align:left}
+.kslots .blank{border:2px dashed #7f8f8c;border-radius:10px;min-height:44px;padding:9px 14px;color:#b9c9c9}
+.kposter{padding:20px;text-align:center;color:#3f2a1b;background:linear-gradient(115deg,#fff1cd,#ecd09b);border:3px double #a0652d;border-radius:6px;font:19px/1.8 Georgia,Batang,serif}.kposter b{font-size:23px;color:#83391c}
+@media print{@page{margin:14mm}body{background:#fff;display:block;color:#222}main,dialog{display:none!important}#sheet{display:block;position:static;inset:auto;font:11pt/1.55 system-ui,sans-serif;word-break:keep-all}#sheet h1{font-size:18pt;margin:0 0 4px}#sheet h3{margin:0 0 4px;font-size:12.5pt}#sheet article{border-top:1px solid #999;padding:8px 0;break-inside:avoid}#sheet dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}#sheet dt{font-weight:bold;white-space:nowrap}#sheet dd,#sheet dd p,#sheet p{margin:0}}
+@media(max-aspect-ratio:1/1){#shelf{top:8%;left:3%;inset:8% auto auto 3%;display:flex}#shelf button{font-size:3.4vw}#final{top:29%;width:62%;font-size:min(4.6vw,2.4dvh)}#final:not(.opened) i{top:14%}#final.opened{top:9%;right:4%;width:30%;font-size:3.2vw}.solved:after{right:.3em;top:.3em}}
+@media(prefers-reduced-motion:reduce){#final{animation:none}}
+/* 살아 있는 연구소: 그림 위 같은 자리에 불빛을 얹는다 */
+#alive{position:absolute;inset:0;pointer-events:none}
+#alive u{position:absolute;width:.5%;aspect-ratio:1;border-radius:50%;background:#d6fffb;opacity:0;animation:fizz 3.2s linear infinite}
+@keyframes fizz{15%{opacity:.9}100%{opacity:0;transform:translateY(-3.4cqw)}}
+/* 기념품과 수상한 흔적 */
+#finds button{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;padding:0;border:0;background:none;filter:drop-shadow(0 3px 4px #0008)}
+#finds img{width:100%;height:100%;display:block;object-fit:contain}
+#finds .new{animation:notice 1.3s ease-in-out infinite alternate}
+@keyframes notice{to{filter:drop-shadow(0 0 9px #fff3b0) drop-shadow(0 0 3px #ffd56b)}}
+#phone{width:132px;margin:4px auto;display:block;transform-origin:50% 80%}.ringing #phone{animation:ringing .16s linear infinite}
+@keyframes ringing{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.call .ksay{min-height:5.4em}.call .sub{background:none!important;border:0!important;color:#f0c98a!important;font-size:15px!important}
+.kobs{display:grid;gap:10px}.kobs div{padding:11px 14px;background:#0b2434;border-radius:8px}.kobs b{display:block;color:#ffd98d}
+@media(max-aspect-ratio:1/1){#alive{inset:0 auto auto 50%;height:89%;aspect-ratio:1672/941;translate:-50% 0}
+#finds{position:absolute;inset:47.2% 2% auto;height:6.8%;display:flex;justify-content:center;gap:1.6%}#finds:empty{display:none}#finds button{position:static;width:auto;height:100%;max-width:13%}}
+@media(prefers-reduced-motion:reduce){#alive u{display:none}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){.mail i{top:2%;font-size:1.2em}.mail{padding-bottom:.2em}}
+</style>
+<meta name=theme-color content="#031b24"><link rel=stylesheet href=app.css><script src=app.js></script><script src=sound.js></script><script src=kit.js></script>
+<main><div id=alive aria-hidden=true></div><div id=finds></div><header>✧　미지로404번길 · 과학연구소　✧</header><section id=desk><button id=badge><small>✦ 신입 과학자 ✦</small><strong id=who>사원증 받기</strong></button></section><div id=shelf><button id=log hidden>사건일지</button><button id=bits hidden></button><button id=snd>소리</button></div><button id=final hidden><i aria-hidden=true>✦</i><span></span></button><footer id=msg aria-live=polite></footer></main>
+<dialog id=paper aria-labelledby=title><small id=tag></small><h2 id=title></h2><p id=story></p><p id=hint></p><form id=sign><input id=nick aria-label="과학자 별명" maxlength=8 placeholder="별명 입력 (8자 이내)" autocomplete=off required><button id=issue>사원증 발급</button></form><button hidden id=go></button> <button hidden id=film>엔딩 다시 보기</button><br><button id=back>책상으로 돌아가기</button><br><button id=wipe class=sub hidden></button></dialog>
+<dialog id=journal aria-labelledby=jt><small>미지로404번길 과학연구소</small><h2 id=jt>신입 과학자의 사건일지</h2><p id=jhead></p><div id=jlist></div><p id=stamp hidden>네 사건 해결　<span id=jdate></span></p><div id=jbar><button id=print>인쇄하기</button> <button id=picture>이미지로 저장</button> <button id=jclose>책상으로 돌아가기</button></div></dialog>
+<section id=sheet></section>
+<script>
+const $=s=>document.getElementById(s),cases=[
+{id:'theatre',page:'show.html',place:'공연장',stamp:'✧',color:'#a42230',title:'유령이 출연하는 극장',story:'개막 직전 주인공이 사라지고 무대에 하얀 형상이 나타났어요. 조명 세 대를 복구해 진실을 밝혀 주세요.',hint:'거울을 돌리면 빛은 어느 쪽으로 갈까?',done:'✦ 사건 해결 · 다시 공연을 시작할 수 있어.',learned:'빛이 거울에서 반사될 때 입사각과 반사각은 같다.'},
+{id:'moon',page:'moon.html',place:'천문대',stamp:'☾',color:'#353985',title:'달이 사라진 밤',story:'대체 근무 첫날인데 두 시간 전까지 보이던 달이 사라졌어요. 관측 장비를 열고 다음 월출을 찾아 주세요.',hint:'달이 뜬 시각과 방향을 함께 조사해 줘.',done:'✦ 사건 해결 · 다시 관측할 수 있어.',learned:'달이 뜨고 지는 시각은 날마다 달라지며, 조건이 맞으면 낮에도 달을 볼 수 있다.'},
+{id:'zoo',page:'zoo.html',place:'동물원',stamp:'❖',color:'#006357',title:'미래에서 온 택배',story:'동물원 앞에 서식 시대가 2126년으로 적힌 상자가 도착했어요. 안에서 자꾸 뭔가 꼼지락거려요!',hint:'기록을 대조해 상자 속 생물의 모습을 복원해 줘.',done:'✦ 사건 해결 · 다시 복원할 수 있어.',learned:'사람이 특정 특징을 가진 개체를 골라 번식시키면, 유전되는 특징은 여러 세대에 걸쳐 흔해질 수 있다.'},
+{id:'bake',page:'bakery.html',place:'베이커리',stamp:'♨',color:'#a04914',title:'베이커리를 점령한 반죽',story:'“살려 주세요! 반죽이 살아 있어요!” 축제 준비로 바쁜 베이커리에서 반죽이 제빵사를 쫓아냈대요.',hint:'사건을 재현하고 한 번에 한 조건씩 바꾸어 원인을 밝혀 줘.',done:'✦ 사건 해결 · 실험을 다시 할 수 있어.',learned:'효모가 발효하며 만든 이산화탄소가 반죽을 부풀린다. 원인을 알아내려면 한 번에 한 조건만 바꾼다.'}]
+let pending=null
+const mails=cases.map((c,j)=>{
+ const b=document.createElement('button');b.className='mail';b.style.cssText='--c:'+c.color+';--r:'+[3,-2,2,-3][j]+'deg'
+ b.innerHTML='<i aria-hidden="true"></i>'+c.place
+ b.onclick=()=>{
+  if(!Miji.get('name')){pending=b;return card()}
+  const done=Miji.solved(c.id)
+  show('의뢰 0'+(j+1)+'　·　'+c.place,c.title,c.story,done?c.done:c.hint)
+  $('go').hidden=false;$('go').textContent=done?'다시 조사하기 →':c.place+' 들어가기 →';$('go').onclick=()=>{$('paper').close();done||Miji.get(c.id)||Miji.get('called.'+c.id)?depart(c):call(c)};Miji.sfx('paper')
+  $('film').hidden=!done;$('film').onclick=()=>Miji.ending(c.id)
+ }
+ $('desk').append(b);return b
+})
+function show(tag,title,story,hint){
+ $('tag').textContent=tag;$('title').textContent=title;$('story').textContent=story;$('hint').textContent=hint
+ for(const id of ['sign','go','film','wipe'])$(id).hidden=true
+ if(!$('paper').open)$('paper').showModal()
+}
+function card(){
+ const name=Miji.get('name')
+ show('미지로404번길 1 · 연구원 등록',name?'사원증 수정':'첫 출근을 환영해!','사원증에 새길 별명을 적어 줘. 실명은 쓰지 않아도 돼.','기록은 이 기기에만 저장돼.')
+ $('sign').hidden=false;$('nick').value=name||'';$('issue').textContent=name?'수정하기':'사원증 발급'
+ $('wipe').hidden=!name;$('wipe').textContent='기록을 지우고 새 과학자로 시작하기';$('wipe').dataset.sure=''
+ $('nick').focus()
+}
+function update(){
+ const name=Miji.get('name'),n=Miji.count(),all=Miji.all(),seen=Miji.get('finalSeen')==='1',odd=finds();Miji.warm(all)
+ $('who').textContent=name||'사원증 받기'
+ mails.forEach((b,j)=>{const done=Miji.solved(cases[j].id);b.classList.toggle('solved',done);b.firstChild.textContent=done?'✓':cases[j].stamp})
+ for(const c of cases)if(Miji.solved(c.id))Miji.set('scrap.'+c.id,'1')
+ $('log').hidden=!n;$('bits').hidden=!n||all;$('bits').textContent='쪽지 조각 '+n+'/4'
+ $('final').hidden=!all;$('final').classList.toggle('opened',seen);$('final').lastChild.textContent=seen?'마지막 편지':'쪽지 조각 맞추기'
+ $('msg').textContent=!name?'첫 출근을 환영해! 사원증부터 받아 볼까?':all?(seen?'사건일지 완성! 봉투를 눌러 언제든 다시 조사해 봐.':'쪽지 조각 네 장이 모두 모였어! 책상 위에서 맞춰 봐.'):odd?'어? 연구소에 못 보던 물건이 있어. 누가 다녀간 걸까?':n?'해결한 사건 '+n+'/4　·　다음 의뢰 봉투를 골라 봐.':'의뢰 봉투를 골라 봐. 어느 사건부터 풀어도 좋아.'
+}
+// 사건일지: 학생이 남긴 예상, 기록, 해명을 모아 보여 준다. 화면, 인쇄, 이미지가 같은 내용을 쓴다.
+const today=()=>new Date().toLocaleDateString('ko-KR')
+function pages(){
+ return cases.filter(c=>Miji.solved(c.id)).map(c=>{
+  const n=Miji.load('note.'+c.id)||{},rows=[]
+  if(n.predict)rows.push(['예상',[n.predict]])
+  if(n.record)rows.push(['실험 기록',n.record])
+  if(n.rule)rows.push(['찾은 규칙',[n.rule]])
+  if(n.claim)rows.push(['해명',[n.claim]],['증거',n.ev],['까닭',[n.reason]])
+  rows.push(['배운 개념',[c.learned]])
+  return {c,rows,think:n.think||''}
+ })
+}
+const heading=()=>(Miji.get('name')||'신입')+' 과학자　·　해결한 사건 '+Miji.count()+' / 4　·　'+(Miji.get('finalDate')||today())
+const paper=p=>'<h3>'+p.c.place+'　'+p.c.title+'</h3><dl>'+p.rows.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v.map(t=>'<p>'+Miji.esc(t)+'</p>').join('')+'</dd>').join('')+'</dl>'
+function journal(){
+ $('jhead').textContent=heading();$('stamp').hidden=!Miji.all();$('jdate').textContent=Miji.get('finalDate')||''
+ $('jlist').replaceChildren(...pages().map(p=>{
+  const box=document.createElement('article');box.innerHTML=paper(p)
+  const t=document.createElement('textarea');t.maxLength=120;t.placeholder='더 궁금해진 점이나 내 생각 (선택)';t.setAttribute('aria-label',p.c.place+' 내 생각');t.value=p.think
+  t.oninput=()=>Miji.note(p.c.id,{think:t.value});box.append(t);return box}))
+ if(!$('journal').open){$('journal').showModal();$('journal').scrollTop=0}
+}
+$('print').onclick=()=>{
+ $('sheet').innerHTML='<h1>신입 과학자의 사건일지</h1><p>'+Miji.esc(heading())+'</p>'+pages().map(p=>{if(p.think.trim())p.rows.push(['내 생각',[p.think]]);return '<article>'+paper(p)+'</article>'}).join('')
+ print()
+}
+function drawJournal(){
+ const W=1080,pad=56,label=130,cv=document.createElement('canvas'),g=cv.getContext('2d')
+ // 두 번 돈다. 처음에는 높이만 재고, 다음에 실제로 그린다.
+ function run(ink){
+  let y=pad
+  const text=(t,x,size,color,wide,weight='')=>{
+   g.font=weight+' '+size+'px system-ui,"Malgun Gothic",sans-serif';g.fillStyle=color
+   let row=''
+   const flush=()=>{y+=size*1.5;if(ink)g.fillText(row.trim(),x,y-size*.4);row=''}
+   for(const word of String(t).split(/(?<=\s)/)){
+    if(row&&g.measureText(row+word.trimEnd()).width>wide)flush()
+    for(const ch of word){if(g.measureText(row+ch).width>wide)flush();row+=ch}
+   }
+   if(row)flush()
+  }
+  text('신입 과학자의 사건일지',pad,44,'#5b2a14',W-pad*2,'bold');text(heading(),pad,26,'#6b4a30',W-pad*2);y+=16
+  for(const p of pages()){
+   if(ink){g.fillStyle='#b78758';g.fillRect(pad,y,W-pad*2,2)}
+   y+=16;text(p.c.place+' · '+p.c.title,pad,31,'#83391c',W-pad*2,'bold');y+=6
+   if(p.think.trim())p.rows.push(['내 생각',[p.think]])
+   for(const [k,list] of p.rows){
+    const top=y;text(k,pad,23,'#75451e',label+20,'bold');const after=y;y=top
+    for(const t of list)text(t,pad+label,24,'#352115',W-pad*2-label)
+    y=Math.max(y,after)+6
+   }
+   y+=14
+  }
+  return y+pad
+ }
+ cv.width=W;cv.height=Math.ceil(run(false));g.fillStyle='#fdf3d8';g.fillRect(0,0,W,cv.height);run(true)
+ return cv
+}
+$('picture').onclick=()=>drawJournal().toBlob(blob=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='미지로404번길_사건일지.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+},'image/png')
+async function letter(){
+ if(!Miji.get('finalDate'))Miji.set('finalDate',today())
+ await Miji.ending('final');Miji.set('finalSeen','1');update();journal()
+}
+// 쪽지 조각을 문장이 이어지게 놓으면 오래된 구인 공고가 된다.
+function puzzle(){
+ const d=Miji.box('쪽지 조각 맞추기','<p>네 조각의 글씨가 똑같아. 문장이 이어지도록 위에서부터 차례로 놓아 봐.</p><div class=kslots></div><p class=ktell role=status></p><p><b>남은 조각</b></p><div class="kslots left"></div>')
+ let put=[];const mixed=Miji.mix(Miji.order),[slots,left]=d.querySelectorAll('.kslots'),tell=d.querySelector('.ktell')
+ if(mixed.join()===Miji.order.join())mixed.reverse()
+ const card=(k,f)=>{const b=document.createElement('button');b.textContent=Miji.scraps[k];b.onclick=f;return b}
+ function draw(){
+  slots.replaceChildren(...[0,1,2,3].map(i=>{if(put[i])return card(put[i],()=>{put.splice(i,1);tell.textContent='';Miji.sfx('paper');draw()});const e=document.createElement('div');e.className='blank';e.textContent=(i+1)+'번째';return e}))
+  left.replaceChildren(...mixed.filter(k=>!put.includes(k)).map(k=>card(k,()=>{put.push(k);Miji.sfx('paper');draw()})))
+  if(put.length<4)return
+  if(put.join()!==Miji.order.join()){Miji.sfx('no');tell.textContent='찢어진 자리가 어긋나. 조각을 눌러 빼고, 과학자가 사건을 풀어 온 순서를 떠올려 봐.';return}
+  Miji.sfx('good')
+  d.querySelector('.kbody').innerHTML='<div class=kposter><b>404번길 구인 공고</b><br>'+Miji.order.map(k=>Miji.scraps[k]).join('<br>')+'<br>— 미지로404번길 이웃 일동</div><p>따뜻한 찻잔도, 잉크 묻은 펜도, 빛바랜 사진도 이웃들이 다녀간 흔적이었어. 이웃들은 그런 과학자가 올 때까지 공고를 나누어 간직하고 있었어. 네 사건을 해결하는 동안 '+Miji.esc(Miji.get('name')||'신입')+' 과학자가 바로 그 일을 해냈지.</p><p>그때, 문 앞에서 소리가 났어. 새 편지가 도착한 것 같아!</p><button type=button class=kgold>편지 확인하기 →</button>'
+  d.querySelector('.kgold').onclick=()=>{d.close();letter()}
+ }
+ draw()
+}
+$('final').onclick=()=>Miji.get('finalSeen')==='1'?Miji.ending('final'):puzzle()
+$('log').onclick=journal
+$('bits').onclick=()=>Miji.box('모아 둔 쪽지 조각',Miji.order.filter(k=>Miji.solved(k)).map(k=>'<div class=kscrap>'+Miji.scraps[k]+'</div>').join('')+'<p>모두 같은 글씨야. 남은 사건에서도 조각이 나올까?</p>')
+$('jclose').onclick=()=>$('journal').close()
+$('badge').onclick=()=>{pending=null;card()}
+$('back').onclick=()=>$('paper').close()
+$('wipe').onclick=()=>{
+ if(!$('wipe').dataset.sure){$('wipe').dataset.sure='1';$('wipe').textContent='한 번 더 누르면 별명과 해결 기록이 모두 지워져.';return}
+ Miji.reset();pending=null;$('paper').close();update()
+}
+$('sign').onsubmit=e=>{
+ e.preventDefault();const n=$('nick').value.trim();if(!n)return $('nick').focus()
+ Miji.set('name',n);Miji.sfx('stamp');$('paper').close();update()
+ if(pending){const b=pending;pending=null;b.click()}
+}
+// 의뢰 전화: 처음 맡는 사건은 전화를 받고 출발한다. 한 번 들은 전화는 다시 울리지 않는다.
+const calls={
+theatre:{who:'극장 감독',where:'미지로404번길 공연장\n개막 직전',lines:['“과, 과학연구소죠? 개막이 코앞인데 주인공이 무대에서 사라졌어요!”','me“마지막으로 본 곳이 어디인가요?”','“바로 저기, 무대 위… 잠깐, 저 하얀 건 뭐죠? 배우 명단에 없는 분인데요?”']},
+moon:{who:'대체 근무자',where:'미지로404번길 천문대\n새벽 1시 30분',lines:['“여보세요, 분실 신고 하려고요. 없어진 물건은… 달이요.”','me“하늘에 있는 그 달이요?”','“네. 두 시간 전까지는 분명히 걸려 있었어요. 저 오늘 첫날인데, 이거 제 책임인가요?”']},
+zoo:{who:'사육사',where:'미지로404번길 동물원\n야간 배송',lines:['“택배가 왔는데요, 상자에 서식 시대가 2126년이라고 적혀 있어요.”','me“잘못 적은 게 아닐까요?”','“저도 그렇게 말했죠. 그랬더니 상자가 대답했어요. ‘삐유’ 하고요.”']},
+bake:{who:'제빵사',where:'미지로404번길 베이커리\n축제 전날 밤',lines:['“살려 주세요! 반죽이 가게를 차지했어요!”','me“지금 어디 계세요?”','“가게 문 앞이요. 제 가게인데 제가 못 들어가요. 내일이 축제인데 어쩌죠?”']}}
+function depart(c){
+ Miji.set('called.'+c.id,'1')
+ try{sessionStorage.setItem('miji404.arrive',calls[c.id].where)}catch{}
+ Miji.sfx('leave');document.documentElement.classList.add('leaving');setTimeout(()=>location.href=c.page,600)
+}
+function call(c){
+ const {who,lines}=calls[c.id],me=Miji.esc(Miji.get('name')||'신입')+' 과학자';let step=-1
+ const d=Miji.box('의뢰 전화','<svg id=phone viewBox="0 0 132 96" aria-hidden=true><path d="M28 88Q24 52 48 42H84Q108 52 104 88Z" fill="#7d2331" stroke="#ffd98d" stroke-width="3"/><circle cx="66" cy="66" r="15" fill="#f7e2b4" stroke="#c9954f" stroke-width="3"/>'+Array.from({length:8},(_,i)=>'<circle cx="'+(66+10*Math.cos(i*.785))+'" cy="'+(66+10*Math.sin(i*.785))+'" r="2" fill="#7d2331"/>').join('')+'<path id=handset d="M8 36Q6 14 30 14H102Q126 14 124 36Q122 44 108 42Q98 40 98 30H34Q34 40 24 42Q10 44 8 36Z" fill="#9b2f3f" stroke="#ffd98d" stroke-width="3"/></svg><p class=ksay role=status>따르릉! '+c.place+'에서 온 전화야.</p><button type=button class=kgold>전화 받기</button><button type=button class=sub>전화 건너뛰고 출발하기</button>','call ringing')
+ const [say,next,skip]=['.ksay','.kgold','.sub'].map(s=>d.querySelector(s))
+ Miji.sfx('ring');const bell=setInterval(()=>Miji.sfx('ring'),3600)
+ d.addEventListener('close',()=>clearInterval(bell))
+ next.onclick=()=>{
+  if(++step===0){clearInterval(bell);d.classList.remove('ringing');Miji.sfx('pickup')}
+  if(step>=lines.length){Miji.sfx('hang');next.disabled=skip.disabled=true;return setTimeout(()=>{d.close();depart(c)},900)}
+  const mine=lines[step].startsWith('me');Miji.sfx('talk')
+  say.innerHTML='<b>'+(mine?me:who)+'</b><br>'+lines[step].replace('me','')
+  next.textContent=step<lines.length-1?'계속 듣기':'현장으로 출발하기 →'
+ }
+ skip.onclick=()=>{d.close();depart(c)}
+ next.focus()
+}
+// 책상과 창가에 놓이는 물건. gifts는 해결한 사건의 기념품, traces는 해결한 사건 수만큼 나타나는 수상한 흔적.
+const art=o=>'<img src="'+o.img+'.png" alt="" draggable=false>'
+const gifts={
+theatre:{name:'작은 무대 조명',x:24.6,y:38.6,w:6.6,say:'“각도만 알면 어디든 비출 수 있더라고요. 이제 감으로 안 맞춰요!”',who:'조명 기사',img:'gift_theatre'},
+moon:{name:'낮달 사진',x:30.6,y:39.4,w:6,say:'“이번엔 제가 직접 찍었어요. 5월 23일 18시 42분, 달 실종 아님!”',who:'대체 근무자',img:'gift_moon'},
+zoo:{name:'홈밍 인형',x:63.8,y:39.2,w:6.4,say:'“꼬리를 손가락에 감아 보세요. 반품은 안 됩니다. 착불도 안 됩니다.”',who:'사육사',img:'gift_zoo'},
+bake:{name:'황금 식빵',x:69.9,y:39.6,w:6.2,say:'“딱 알맞게 부푼 첫 식빵이에요. 아까워서 못 드시겠죠? 그래도 드세요!”',who:'제빵사',img:'gift_bake'}}
+const traces=[
+{name:'찻잔 네 개',x:91.4,y:75,w:6.8,look:'책상 위에 찻잔 네 개가 있다. 모두 아직 따뜻하다.',ask:'나는 차를 마신 적이 없는데, 방금까지 누가 있었던 걸까? 왜 네 개일까?',img:'trace_cups'},
+{name:'잉크 묻은 깃털 펜',x:8,y:74.6,w:6.6,look:'깃털 펜의 잉크가 아직 마르지 않았다. 잉크 색은 쪽지의 글씨와 똑같다.',ask:'펜대에는 크기가 다른 손자국이 여러 개 남아 있어. 정말 한 사람이 쓴 걸까?',img:'trace_pen'},
+{name:'빛바랜 사진',x:35,y:25.4,w:4.9,look:'기둥에 못 보던 사진이 붙어 있다. 텅 빈 연구소 앞에 네 사람이 서 있다. 얼굴은 햇빛에 바랬다.',ask:'뒷면에 글이 있어. “우리 동네에도 까닭을 설명해 주는 사람이 오면 좋겠다.” 이 네 사람은 누굴까?',img:'trace_photo'}]
+function finds(){
+ const n=Miji.count(),list=[...cases.filter(c=>Miji.solved(c.id)).map(c=>['gift.'+c.id,gifts[c.id],1]),...traces.slice(0,n).map((t,i)=>['trace.'+i,t,0])]
+ $('finds').replaceChildren(...list.map(([key,o,gift])=>{
+  const b=document.createElement('button');b.type='button';b.style.cssText='--x:'+o.x+'%;--y:'+o.y+'%;--w:'+o.w+'%';b.innerHTML=art(o);b.setAttribute('aria-label',o.name);b.title=gift?o.name:'이게 뭐지?'
+  b.classList.toggle('new',Miji.get(key)!=='1')
+  b.onclick=()=>{
+   Miji.set(key,'1');Miji.sfx(gift?'gift':'find');update()
+   Miji.box(o.name,'<div style="width:min(210px,58%);margin:auto"><style>.kbody img{width:100%;display:block;filter:drop-shadow(0 6px 10px #0007)}</style>'+art(o)+'</div>'+(gift?'<p class=ksay>'+o.say+'</p><small>'+o.who+'의 선물</small>':'<div class=kobs><div><b>관찰한 사실</b>'+o.look+'</div><div><b>떠오른 질문</b>'+o.ask+'</div></div>'+(Miji.get('finalSeen')==='1'?'<p>이제는 알아. 이웃들이 다녀간 흔적이었어.</p>':'')))
+  }
+  return b}))
+ return traces.slice(0,n).some((_,i)=>Miji.get('trace.'+i)!=='1')
+}
+$('alive').innerHTML=[[50.2,30.6,17,'#ffd46b',3.4],[37.5,43.4,8,'#ffcf7a',2.7],[62.7,43,8,'#ffcf7a',3.3],[91.8,56.5,17,'#ffe08a',4.4],[30.8,24.4,5,'#ffd27a',3.9],[69.5,24.4,5,'#ffd27a',3.1],[12.7,46.4,8,'#63f0ec',2.9],[91.2,38.6,8,'#63f0ec',3.7]].map(([x,y,w,c,t])=>'<i class=glow style="left:'+x+'%;top:'+y+'%;width:'+w+'%;--c:'+c+';--t:'+t+'s"></i>').join('')+[[11.6,47],[12.7,47.6],[13.6,46.8],[90.4,39],[91.6,39.4]].map(([x,y],i)=>'<u style="left:'+x+'%;top:'+y+'%;animation-delay:-'+i*.7+'s"></u>').join('')
+$('snd').onclick=Miji.soundBox
+Miji.place('lab')
+addEventListener('pageshow',()=>{document.documentElement.classList.remove('leaving');update()})
+update()</script></html>
